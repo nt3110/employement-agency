@@ -46,12 +46,3 @@ mvn jetty:run
 
 4. Open your browser: http://localhost:8080
 
-## Demo accounts
-
-Password for all: `Verda123`
-
-| Role | Email |
-|---|---|
-| Admin | admin@verda.test |
-| Candidate | candidate@verda.test |
-| Employer | employer@verda.test |
