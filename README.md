@@ -17,7 +17,7 @@ backend/
   src/main/java/       API code (vn.verda.api, vn.verda.core)
   src/main/resources/  verda.properties (database settings)
   src/main/webapp/     frontend pages + WEB-INF
-ERD-USECASE/           ERD and use cases
+
 ```
 
 ## Requirements
