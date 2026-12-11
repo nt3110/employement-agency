@@ -55,6 +55,11 @@ public class ApiServlet extends HttpServlet {
     String path = req.getPathInfo() == null ? "/" : req.getPathInfo();
     if (path.length() > 1 && path.endsWith("/")) path = path.substring(0, path.length() - 1);
     try (Connection con = Database.connection()) {
+      if ("POST".equals(req.getMethod()) && "/applications".equals(path)) {
+        // Ctx loads the session user before the handler takes the job lock. At
+        // REPEATABLE READ that would leave the duplicate check on an older snapshot.
+        con.setTransactionIsolation(Connection.TRANSACTION_READ_COMMITTED);
+      }
       con.setAutoCommit(false);
       try {
         Ctx ctx = new Ctx(req, new Sql(con), queryOf(req), bodyOf(req));

@@ -34,7 +34,12 @@ public final class ApplicationApi {
     Sql db = c.db;
     double jid = c.body.num("jobId"), cid = c.body.num("cvId");
     Views.require(Views.isLong(jid) && Views.isLong(cid), "VALIDATION", "Thiếu tin hoặc CV.");
-    Row job = JobApi.visibleJob(db, (long) jid);
+    // Serialize applications for this job through the servlet's transaction.
+    // The duplicate check below runs at READ COMMITTED after this lock is acquired.
+    Row job = db.one("SELECT * FROM jobs WHERE id=? FOR UPDATE", (long) jid);
+    if (job == null) throw Views.notFound("Tin tuyển dụng");
+    if (!"published".equals(job.str("status")))
+      throw new ApiException("NOT_FOUND", "Tin không tồn tại hoặc chưa được duyệt.");
     Row cv = CvApi.owned(c, (long) cid);
     String letter = c.body.str("coverLetter");
     Views.require(JobApi.isOpen(job), "CLOSED", "Tin tuyển dụng đã hết hạn.");
