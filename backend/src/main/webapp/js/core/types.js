@@ -1,6 +1,3 @@
-// JSDoc cho các entity và DTO mà frontend dự kiến dùng.
-// Dữ liệu trình duyệt dùng camelCase; seed không dùng các typedef này trực tiếp.
-
 /** @typedef {'candidate'|'employer'|'admin'} UserRole */
 
 /** @typedef {'active'|'locked'} UserStatus */
@@ -47,7 +44,7 @@
 
 /** @typedef {{id:number, jobId:number, cvId:number, coverLetter:string, cvSnapshot:CvSnapshot, status:ApplicationStatus, matchScore:number|null, hrRating:number|null, appliedAt:string}} Application */
 
-/** @typedef {{id:number, applicationId:number, scheduledAt:string, mode:InterviewMode, locationOrLink:string, note:string|null}} Interview */
+/** @typedef {{id:number, applicationId:number, scheduledAt:string, mode:InterviewMode, locationOrLink:string, note:string|null, status?:'scheduled'|'cancelled'}} Interview */
 
 /** @typedef {{id:number, title:string, message:string, linkUrl:string|null, isRead:boolean, createdAt:string}} Notification */
 

@@ -44,8 +44,8 @@ function viewCv(pageContext, applicationEntry) {
       </section>
       <section class="stack-sm">
       <h3>
-      ${t('employer.applications.scheduledInterviews')}</h3>
-      ${applicationEntry.interviews?.length ? applicationEntry.interviews.map((interviewEntry) => `<p>${esc(formatDate(interviewEntry.scheduledAt, true))} · ${esc(enumLabel('interviewMode', interviewEntry.mode))} · ${esc(interviewEntry.locationOrLink)}</p>`).join('') : '<p>—</p>'}</section>
+      ${t('employer.applications.interviewHistory')}</h3>
+      ${applicationEntry.interviews?.length ? applicationEntry.interviews.map((interviewEntry) => `<p>${esc(formatDate(interviewEntry.scheduledAt, true))} · ${esc(enumLabel('interviewMode', interviewEntry.mode))} · ${esc(interviewEntry.locationOrLink)}${interviewEntry.status === 'cancelled' ? ` · ${esc(t('employer.applications.interviewCancelled'))}` : ''}</p>`).join('') : '<p>—</p>'}</section>
       ${canWithdraw(applicationEntry.status) ? `<div>${btn(t('interview.scheduleTitle'), 'primary', 'data-schedule')}</div>` : ''}</div>`,
   );
   const actionButton = $('[data-schedule]', dialog);

@@ -246,7 +246,8 @@ export default {
       ratingSaved: 'Rating saved',
       reviewCvsRateCandidatesAndUpdateApplicationStages:
         'Review CVs, rate candidates and update application stages.',
-      scheduledInterviews: 'Scheduled interviews',
+      interviewHistory: 'Interview history',
+      interviewCancelled: 'Cancelled',
       stage: 'Stage',
       statusUpdated: 'Status updated',
       viewCv: 'View CV',

@@ -188,6 +188,7 @@ CREATE TABLE interviews (
   id BIGINT AUTO_INCREMENT PRIMARY KEY,
   application_id BIGINT NOT NULL,
   scheduled_at DATETIME NOT NULL,
+  status ENUM('scheduled','cancelled') NOT NULL DEFAULT 'scheduled',
   mode ENUM('online','onsite') NOT NULL,
   location_or_link VARCHAR(500) NOT NULL,
   note TEXT NULL,

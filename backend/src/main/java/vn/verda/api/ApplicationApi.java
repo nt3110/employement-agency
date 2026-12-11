@@ -73,20 +73,27 @@ public final class ApplicationApi {
 
   private static Object withdraw(Ctx c, long id) {
     Row cand = c.requireRole("candidate");
-    Row app = c.db.one("SELECT a.*, v.candidate_id FROM applications a JOIN cvs v ON v.id=a.cv_id WHERE a.id=?", id);
+    Row app = c.db.one("SELECT a.*, v.candidate_id FROM applications a JOIN cvs v ON v.id=a.cv_id WHERE a.id=? FOR UPDATE OF a", id);
     if (app == null) throw Views.notFound("Đơn");
     Views.require(app.lng("candidateId") == cand.id(), "FORBIDDEN", "Bạn không sở hữu đơn này.");
     Views.require(Support.canWithdraw(app.str("status")), "CONFLICT", "Không thể rút đơn ở trạng thái hiện tại.");
-    c.db.exec("UPDATE applications SET status='withdrawn', updated_at=?, updated_by=? WHERE id=?", Sql.nowUtc(), cand.id(), id);
+    var now = Sql.nowUtc();
+    c.db.exec("UPDATE applications SET status='withdrawn', updated_at=?, updated_by=? WHERE id=?", now, cand.id(), id);
+    cancelUpcomingInterviews(c.db, id, now, cand.id());
     Row job = c.db.one("SELECT * FROM jobs WHERE id=?", app.lng("jobId"));
     Support.notify(c.db, job.lng("createdBy"), "Ứng viên đã rút đơn", job.str("title"), "employer/applications.html");
     return Views.applicationView(c.db, id);
   }
 
-  /** Application must belong to a job of the employer's company. */
+  private static void cancelUpcomingInterviews(Sql db, long id, java.time.LocalDateTime now, long actorId) {
+    db.exec("UPDATE interviews SET status='cancelled', updated_at=?, updated_by=? WHERE application_id=? AND status='scheduled' AND scheduled_at>?",
+        now, actorId, id, now);
+  }
+
+  /** Lock the application so status changes and interview scheduling are serialized. */
   private static Row[] employerApplication(Ctx c, long id) {
     Row company = c.employerCompany();
-    Row app = c.db.one("SELECT * FROM applications WHERE id=?", id);
+    Row app = c.db.one("SELECT * FROM applications WHERE id=? FOR UPDATE", id);
     if (app == null) throw Views.notFound("Đơn");
     Row job = c.db.one("SELECT * FROM jobs WHERE id=?", app.lng("jobId"));
     Views.require(job.lng("companyId") == company.id(), "FORBIDDEN", "Đơn không thuộc công ty của bạn.");
@@ -106,6 +113,7 @@ public final class ApplicationApi {
       Views.require(Views.isLong(rating) && rating >= 1 && rating <= 5, "VALIDATION", "Điểm đánh giá từ 1 đến 5.");
     if (changesStatus) {
       c.db.exec("UPDATE applications SET status=? WHERE id=?", status, id);
+      if ("rejected".equals(status)) cancelUpcomingInterviews(c.db, id, Sql.nowUtc(), c.user().id());
       Support.notify(c.db, c.db.one("SELECT v.candidate_id AS u FROM cvs v WHERE v.id=?", app.lng("cvId")).lng("u"),
           "Đơn đã được cập nhật", job.str("title"), "candidate/applications.html");
     }

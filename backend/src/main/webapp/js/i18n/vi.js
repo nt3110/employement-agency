@@ -246,7 +246,8 @@ export default {
       ratingSaved: 'Đã lưu đánh giá',
       reviewCvsRateCandidatesAndUpdateApplicationStages:
         'Xem CV, đánh giá và cập nhật trạng thái từng ứng viên.',
-      scheduledInterviews: 'Lịch đã đặt',
+      interviewHistory: 'Lịch sử phỏng vấn',
+      interviewCancelled: 'Đã hủy',
       stage: 'Trạng thái',
       statusUpdated: 'Đã cập nhật trạng thái',
       viewCv: 'Xem CV',

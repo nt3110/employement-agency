@@ -54,7 +54,9 @@ public final class EmployerApi {
       pipeline.put(r.str("status"), r.lng("n"));
     out.put("pipeline", pipeline);
     List<Row> apps = Views.applicationViews(db, db.list(Views.APP_SELECT + "WHERE j.company_id=?", co.id()));
-    List<Row> upcoming = new ArrayList<>(apps.stream().filter(a -> a.get("nextInterview") != null).toList());
+    List<Row> upcoming = new ArrayList<>(apps.stream()
+        .filter(a -> !Support.FINAL.contains(a.str("status")) && a.get("nextInterview") != null)
+        .toList());
     upcoming.sort((a, b) -> ((Row) a.get("nextInterview")).str("scheduledAt").compareTo(((Row) b.get("nextInterview")).str("scheduledAt")));
     out.put("upcomingInterviews", upcoming);
     return out;

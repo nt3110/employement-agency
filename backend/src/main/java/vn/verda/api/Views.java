@@ -68,10 +68,10 @@ final class Views {
     Object[] ids = apps.stream().map(Row::id).toArray();
     Map<Long, List<Row>> iv = new LinkedHashMap<>();
     for (Row r : db.list(
-        "SELECT * FROM interviews WHERE application_id IN (" + Sql.marks(ids.length) + ") ORDER BY scheduled_at",
+        "SELECT * FROM interviews WHERE application_id IN (" + Sql.marks(ids.length) + ") ORDER BY scheduled_at, id",
         ids))
       iv.computeIfAbsent(r.lng("applicationId"), k -> new ArrayList<>()).add(r);
-    String now = Instant.now().toString();
+    Instant now = Instant.now();
     for (Row a : apps) {
       Object snap = a.get("cvSnapshot");
       String sn = null, se = null;
@@ -86,11 +86,14 @@ final class Views {
       List<Row> list = iv.getOrDefault(a.id(), List.of());
       a.put("interviews", list);
       Row next = null;
-      for (Row r : list)
-        if (Instant.parse(r.str("scheduledAt")).isAfter(Instant.parse(now))) {
-          next = r;
-          break;
+      if (!Support.FINAL.contains(a.str("status"))) {
+        for (Row r : list) {
+          if ("scheduled".equals(r.str("status")) && Instant.parse(r.str("scheduledAt")).isAfter(now)) {
+            next = r;
+            break;
+          }
         }
+      }
       if (next != null) a.put("nextInterview", next);
     }
     return apps;
