@@ -25,9 +25,9 @@ verify companies, moderate job posts and manage user accounts.
 
 | Member | Student ID | Role |
 |---|---|---|
-| _Name_ | _ID_ | _e.g. Team lead, backend_ |
-| _Name_ | _ID_ | _e.g. Frontend_ |
-| _Name_ | _ID_ | _e.g. Database, testing_ |
+| Nguyễn Trần Minh Thư | ITITWE24025 | Testing |
+| Nguyễn Thùy Bích Na | ITITWE24057 | Frontend |
+| Trần Khánh Huy | ITCSIU21185 | Backend |
 
 ## Technology stack
 
@@ -205,5 +205,5 @@ python3 erd/generate_erd.py
 java -jar plantuml.jar -tpng -o .. erd/ER-diagram.puml
 java -jar plantuml.jar -tsvg -o .. erd/ER-diagram.puml
 ```
-
+ 
 `plantuml.jar` needs Graphviz. Download it from https://plantuml.com/download
