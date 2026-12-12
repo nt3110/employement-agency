@@ -80,7 +80,7 @@ verify companies, moderate job posts and manage user accounts.
    once instead of recreating the database:
 
    ```bash
-   mysql -u root -p < db/migrations/006_interview_status.sql
+   mysql -u root -p < db/migrations/interview_status.sql
    ```
 
 3. **Point the app at your database** with the environment variables below. Do not put a
