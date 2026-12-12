@@ -4,7 +4,7 @@ Verda Jobs is an employment agency web application (course topic Q). Candidates 
 build CVs and apply. Employers post jobs, screen applicants and schedule interviews. Admins
 verify companies, moderate job posts and manage user accounts.
 
-![Home page](docs/screenshots/01-home.jpg)
+![Home page](docs/screenshots/01-home.jpeg)
 
 ## Contents
 
@@ -154,10 +154,10 @@ All demo accounts use the password **`Verda123`** (loaded by `seed.sql`).
 
 | | |
 |---|---|
-| ![Job search](docs/screenshots/02-job-search.jpg) Job search with filters | ![Job detail](docs/screenshots/03-job-detail.jpg) Job detail and apply |
-| ![Candidate dashboard](docs/screenshots/04-candidate-dashboard.jpg) Candidate dashboard | ![CV builder](docs/screenshots/05-candidate-cvs.jpg) CV builder |
-| ![Employer dashboard](docs/screenshots/06-employer-dashboard.jpg) Employer dashboard | ![Applicant screening](docs/screenshots/07-employer-applications.jpg) Applicant screening |
-| ![Admin moderation](docs/screenshots/08-admin-moderation.jpg) Admin moderation | ![Mobile](docs/screenshots/09-mobile-jobs.jpg) Mobile layout (iPhone 13) |
+| ![Job search](docs/screenshots/02-job-search.jpeg) Job search with filters | ![Job detail](docs/screenshots/03-job-detail.jpeg) Job detail and apply |
+| ![Candidate dashboard](docs/screenshots/04-candidate-dashboard.jpeg) Candidate dashboard | ![CV builder](docs/screenshots/05-candidate-cvs.jpeg) CV builder |
+| ![Employer dashboard](docs/screenshots/06-employer-dashboard.jpeg) Employer dashboard | ![Applicant screening](docs/screenshots/07-employer-applications.jpeg) Applicant screening |
+| ![Admin moderation](docs/screenshots/08-admin-moderation.jpeg) Admin moderation | 
 
 ## Known issues and limitations
 
