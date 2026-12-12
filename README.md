@@ -25,9 +25,9 @@ verify companies, moderate job posts and manage user accounts.
 
 | Member | Student ID | Role |
 |---|---|---|
-| Nguyễn Trần Minh Thư | ITITWE24025 | Testing |
-| Nguyễn Thùy Bích Na | ITITWE24057 | Frontend |
-| Trần Khánh Huy | ITCSIU21185 | Backend |
+| Nguyễn Trần Minh Thư | ITITWE24025 | Report, slides, testing |
+| Nguyễn Thùy Bích Na | ITITWE24057 | Use cases, ERD, UI design (Figma), frontend |
+| Trần Khánh Huy | ITCSIU21185 | Backend, report sections 5–7 |
 
 ## Technology stack
 
@@ -35,7 +35,7 @@ verify companies, moderate job posts and manage user accounts.
 |---|---|---|
 | Language | Java | 17 |
 | Web API | Jakarta Servlet (Jakarta EE 10), JSON REST under `/api/v1` | 6.0.0 |
-| Server | Jetty (Maven plugin, for local runs) / Tomcat (WAR deploy) | 12.0.12 / 10.1 |
+| Server | Tomcat 10.1 or Jetty (`mvn jetty:run`) locally; Jetty 12 on Render (`backend/render-build.sh`) | 10.1 / 12.0 |
 | Database | MySQL (InnoDB, utf8mb4) | 8.0 |
 | DB access | Plain JDBC + HikariCP connection pool | HikariCP 5.1.0 |
 | JDBC driver | mysql-connector-j | 8.4.0 |
@@ -83,8 +83,9 @@ verify companies, moderate job posts and manage user accounts.
    mysql -u root -p < db/migrations/interview_status.sql
    ```
 
-3. **Point the app at your database** with the environment variables below. Do not put a
-   real password in `verda.properties`; that file is committed to Git.
+3. **Point the app at your database** with the environment variables below. In Git,
+   `verda.properties` has an empty `db.password`; give the password with `DB_PASSWORD`
+   (environment variable or `-DDB_PASSWORD=...`), never in a committed file.
 
 ## Environment variables
 
@@ -117,7 +118,8 @@ mvn jetty:run
 Open http://localhost:8080/. To use another port: `mvn jetty:run -Djetty.http.port=8081`.
 
 To deploy on Tomcat 10.1 instead: `mvn package`, then copy `target/ROOT.war` into Tomcat's
-`webapps/`. It must be deployed as `ROOT` (site root), because the frontend calls `/api/v1`
+`webapps/`. It must be deployed as `ROOT` (site root), because `js/config.js` sets
+`API_BASE = '/api/v1'` and the frontend calls `/api/v1`
 from the root of the domain. Tomcat 9 does not work (it uses `javax`, not `jakarta`).
 
 More detail: [backend/README.md](backend/README.md) and [frontend/README.md](frontend/README.md).
@@ -138,7 +140,13 @@ compiles the code. Before a release, check these flows by hand with the test acc
 
 ## Live demo and test accounts
 
-Live demo: _not deployed yet (add the URL here)_
+Live demo: **https://employement-agency.onrender.com/** (Render, HTTPS). The free instance
+sleeps when idle, so the first request can take about a minute.
+
+On Render the app is built and started by `backend/render-build.sh` (JDK 17, Maven, Jetty 12,
+`ROOT.war`). `DB_URL`, `DB_USER`, `DB_PASSWORD` and `APP_ZONE` are set in the Render service's
+Environment page; the MySQL 8 database is hosted separately. See
+[docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) for a VPS setup with Tomcat 10.1 and Nginx.
 
 All demo accounts use the password **`Verda123`** (loaded by `seed.sql`).
 
@@ -169,7 +177,8 @@ All demo accounts use the password **`Verda123`** (loaded by `seed.sql`).
 - Page size is fixed (default 8, max 50); only job search and the admin user list are paginated.
 - The "AI summary" suggestion is template-based, not a real AI model.
 - No scheduled jobs (expired jobs are hidden by date checks, not closed automatically).
-- Not deployed yet; no Docker setup.
+- No Docker setup. The free Render instance sleeps when idle (slow first request).
+- The app must be deployed at the site root (`ROOT`), because `API_BASE` is fixed to `/api/v1`.
 
 ## Project structure
 
@@ -182,7 +191,7 @@ backend/
     schema.sql         Creates the 15 tables
     seed.sql           Demo data
     migrations/        Upgrade scripts for existing databases
-    ER-diagram.png     Database diagram (also .svg); erd/ holds its source
+    ER-diagram.png     Database diagram (crow's foot notation)
   src/main/java/       vn.verda.core (servlet, router, JDBC), vn.verda.api (endpoints)
   src/main/resources/  verda.properties (local defaults)
   src/main/webapp/     Frontend source (HTML, CSS, JS) + WEB-INF
@@ -196,14 +205,6 @@ docs/
 
 ![ERD](backend/db/ER-diagram.png)
 
-- Image: `backend/db/ER-diagram.png` (also `ER-diagram.svg` for zooming)
-- Source: `backend/db/erd/ER-diagram.puml` (PlantUML, crow's foot notation)
-- After changing `schema.sql`, regenerate it from `backend/db`:
-
-```bash
-python3 erd/generate_erd.py
-java -jar plantuml.jar -tpng -o .. erd/ER-diagram.puml
-java -jar plantuml.jar -tsvg -o .. erd/ER-diagram.puml
-```
- 
-`plantuml.jar` needs Graphviz. Download it from https://plantuml.com/download
+- Image: `backend/db/ER-diagram.png` (crow's foot notation, 15 tables).
+- The tables, columns and constraints are defined in `backend/db/schema.sql`. After changing
+  `schema.sql`, update the diagram so the two stay the same.
