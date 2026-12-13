@@ -1,0 +1,23 @@
+# Secrets and local config
+.env
+.env.*
+!.env.example
+
+# Build output
+target/
+*.war
+*.class
+
+# NetBeans
+nbproject/private/
+build/
+dist/
+nb-configuration.xml
+
+# IDE and OS files
+.idea/
+*.iml
+.vscode/
+*.log
+Thumbs.db
+.DS_Store
